@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body {
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* TOP BAR */
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 15px;
+  background:#202020;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo {
+  font-size:20px;
+  font-weight:bold;
+  color:red;
+}
+
+.search-box {
+  width:50%;
+  display:flex;
+}
+
+.search-box input {
+  width:100%;
+  padding:8px;
+  border:none;
+  outline:none;
+  border-radius:3px;
+}
+
+/* LAYOUT */
+.container {
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width:220px;
+  background:#181818;
+  height:100vh;
+  padding:15px;
+  position:sticky;
+  top:50px;
+}
+
+.sidebar h3 {
+  margin-bottom:10px;
+  font-size:14px;
+  color:#aaa;
+}
+
+.sidebar a {
+  display:block;
+  padding:10px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:5px;
+  margin-bottom:5px;
+}
+
+.sidebar a:hover {
+  background:#303030;
+}
+
+/* MAIN */
+.main {
+  flex:1;
+  padding:15px;
+}
+
+/* CATEGORY */
+.categories {
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+  flex-wrap:wrap;
+}
+
+.cat-btn {
+  padding:6px 12px;
+  background:#303030;
+  border:none;
+  color:#fff;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.cat-btn:hover {
+  background:red;
+}
+
+/* VIDEO GRID */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:15px;
+}
+
+.card {
+  background:#1c1c1c;
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:scale(1.03);
+}
+
+.card img {
+  width:100%;
+}
+
+.title {
+  padding:10px;
+  font-size:14px;
+}
+
+.meta {
+  padding:0 10px 10px;
+  font-size:12px;
+  color:#aaa;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{
+    display:none;
+  }
+  .search-box{
+    width:70%;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">▶www.xxx.com </div>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search videos...">
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Menu</h3>
+    <a href="#">🏠 Home</a>
+    <a href="#">🔥 Trending</a>
+    <a href="#">📺 Subscriptions</a>
+    <a href="#">📱 xxx</a>
+    <a href="#">🎬 vedio</a>
+    <a href="#">⚙ Settings</a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+      <button class="cat-btn" onclick="filterCat('all')">All</button>
+      <button class="cat-btn" onclick="filterCat('video')">video</button>
+      <button class="cat-btn" onclick="filterCat('xxx')">xxx</button>
+      <button class="cat-btn" onclick="filterCat('tech')">Tech</button>
+    </div>
+
+    <!-- VIDEO GRID -->
+    <div class="grid" id="videoGrid">
+
+      <div class="card" data-cat="video">
+        <img src="facbook10.png">
+        <div class="title">vairal video 1</div>
+        <div class="meta">1M views • 2 days ago</div>
+      </div>
+
+      <div class="card" data-cat="xxx">
+        <img src="facbook11.png">
+        <div class="title">xxx</div>
+        <div class="meta">500K views • 1 week ago</div>
+      </div>
+
+      <div class="card" data-cat="tech">
+        <img src="facbook12.png">
+        <div class="title">Latest Tech Review</div>
+        <div class="meta">800K views • 3 days ago</div>
+      </div>
+
+      <div class="card" data-cat="video">
+        <img src="facbook4.png">
+        <div class="title">Trending vedio</div>
+        <div class="meta">2M views • 5 days ago</div>
+      </div>
+
+      <div class="card" data-cat="video">
+        <img src="facbook5.png">
+        <div class="title">vairal video 1</div>
+        <div class="meta">1M views • 2 days ago</div>
+      </div>
+
+      <div class="card" data-cat="xxx">
+        <img src="facbook6.png">
+        <div class="title">xxx</div>
+        <div class="meta">500K views • 1 week ago</div>
+      </div>
+
+      <div class="card" data-cat="tech">
+        <img src="facbook7.png">
+        <div class="title">Latest Tech Review</div>
+        <div class="meta">800K views • 3 days ago</div>
+      </div>
+
+      <div class="card" data-cat="video">
+        <img src="facbook8.png">
+        <div class="title">Trending vedio</div>
+        <div class="meta">2M views • 5 days ago</div>
+      </div>
+
+      <div class="card" data-cat="video">
+        <img src="facbook9.png">
+        <div class="title">vairal video 1</div>
+        <div class="meta">1M views • 2 days ago</div>
+      </div>
+
+      <div class="card" data-cat="xxx">
+        <img src="facbook2.png">
+        <div class="title">xxx</div>
+        <div class="meta">500K views • 1 week ago</div>
+      </div>
+
+      <div class="card" data-cat="tech">
+        <img src="facbook1.png">
+        <div class="title">Latest Tech Review</div>
+        <div class="meta">800K views • 3 days ago</div>
+      </div>
+
+      <div class="card" data-cat="video">
+        <img src="facbook3.png">
+        <div class="title">Trending vedio</div>
+        <div class="meta">2M views • 5 days ago</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// SEARCH FUNCTION
+document.getElementById("search").addEventListener("keyup", function(){
+  let value = this.value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(value) ? "block" : "none";
+  });
+});
+
+// CATEGORY FILTER
+function filterCat(cat){
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    if(cat === "all"){
+      card.style.display = "block";
+    } else {
+      card.style.display = card.getAttribute("data-cat") === cat ? "block" : "none";
+    }
+  });
+}
+
+
+// Adsterra links
+let adLinks = [
+  "https://www.profitablecpmratenetwork.com/vai46rwgi?key=81e45a5d9df3127103652e8f88f0d25b",
+  "https://www.profitablecpmratenetwork.com/vai46rwgi?key=81e45a5d9df3127103652e8f88f0d25b"
+];
+
+// random ad
+function getAd(){
+  return adLinks[Math.floor(Math.random() * adLinks.length)];
+}
+
+/* VIDEO CARD CLICK -> AD */
+document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("click", function(e){
+    window.open(getAd(), "_blank");
+  });
+});
+
+/* GLOBAL CLICK (except input, buttons, search) */
+document.addEventListener("click", function(e){
+
+  let tag = e.target.tagName.toLowerCase();
+
+  // exclude safe elements
+  if(tag === "input" || tag === "button" || tag === "a"){
+    return;
+  }
+
+  // avoid duplicate trigger from card click
+  if(e.target.closest(".card")){
+    return;
+  }
+
+  // redirect
+  window.open(getAd(), "_blank");
+});
+
+
+</script>
+
+</body>
+</html>
